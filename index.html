@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AquaPur — Toza Suv Yetkazib Berish</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --blue-deep: #0a1628;
+      --blue-mid: #0d2b55;
+      --blue-light: #1a5fa8;
+      --aqua: #00c4e8;
+      --aqua-soft: #7ee8f8;
+      --white: #f4faff;
+      --text-muted: #8ab0cc;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--blue-deep);
+      color: var(--white);
+      overflow-x: hidden;
+    }
+
+    /* ── ANIMATED BG ── */
+    .bg-blobs {
+      position: fixed; inset: 0; z-index: 0; pointer-events: none;
+      overflow: hidden;
+    }
+    .blob {
+      position: absolute; border-radius: 50%;
+      filter: blur(90px); opacity: 0.18;
+      animation: float 14s ease-in-out infinite;
+    }
+    .blob-1 { width: 600px; height: 600px; background: var(--aqua); top: -200px; left: -150px; animation-delay: 0s; }
+    .blob-2 { width: 400px; height: 400px; background: var(--blue-light); bottom: 10%; right: -100px; animation-delay: 5s; }
+    .blob-3 { width: 300px; height: 300px; background: var(--aqua-soft); top: 40%; left: 50%; animation-delay: 9s; }
+    @keyframes float {
+      0%,100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-40px) scale(1.05); }
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 20px 60px;
+      backdrop-filter: blur(16px);
+      background: rgba(10,22,40,0.6);
+      border-bottom: 1px solid rgba(0,196,232,0.1);
+    }
+    .logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem; font-weight: 900;
+      color: var(--aqua);
+      letter-spacing: 1px;
+    }
+    .logo span { color: var(--white); }
+    .nav-links { display: flex; gap: 36px; list-style: none; }
+    .nav-links a {
+      color: var(--text-muted); text-decoration: none;
+      font-size: 0.9rem; font-weight: 500;
+      transition: color 0.3s;
+      letter-spacing: 0.5px;
+    }
+    .nav-links a:hover { color: var(--aqua); }
+    .nav-cta {
+      background: var(--aqua); color: var(--blue-deep);
+      border: none; padding: 10px 26px; border-radius: 50px;
+      font-weight: 700; font-size: 0.9rem; cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .nav-cta:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,196,232,0.4); }
+
+    /* ── HERO ── */
+    .hero {
+      position: relative; z-index: 1;
+      min-height: 100vh;
+      display: flex; align-items: center;
+      padding: 120px 60px 80px;
+    }
+    .hero-content { max-width: 620px; }
+    .badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(0,196,232,0.1);
+      border: 1px solid rgba(0,196,232,0.3);
+      padding: 6px 16px; border-radius: 50px;
+      font-size: 0.8rem; color: var(--aqua);
+      margin-bottom: 30px;
+      animation: fadeUp 0.6s ease both;
+    }
+    .badge-dot { width: 8px; height: 8px; background: var(--aqua); border-radius: 50%; animation: pulse 2s infinite; }
+    @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.5;transform:scale(1.3)} }
+
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3rem, 6vw, 5.5rem);
+      font-weight: 900; line-height: 1.05;
+      animation: fadeUp 0.7s ease 0.1s both;
+    }
+    h1 .accent { color: var(--aqua); display: block; }
+
+    .hero-desc {
+      margin-top: 24px; font-size: 1.05rem;
+      color: var(--text-muted); line-height: 1.75;
+      max-width: 480px;
+      animation: fadeUp 0.7s ease 0.2s both;
+    }
+    .hero-actions {
+      margin-top: 40px; display: flex; gap: 16px; flex-wrap: wrap;
+      animation: fadeUp 0.7s ease 0.3s both;
+    }
+    .btn-primary {
+      background: var(--aqua); color: var(--blue-deep);
+      border: none; padding: 16px 36px; border-radius: 50px;
+      font-weight: 700; font-size: 1rem; cursor: pointer;
+      transition: all 0.3s;
+    }
+    .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 12px 32px rgba(0,196,232,0.45); }
+    .btn-secondary {
+      background: transparent; color: var(--white);
+      border: 1px solid rgba(255,255,255,0.2);
+      padding: 16px 36px; border-radius: 50px;
+      font-weight: 500; font-size: 1rem; cursor: pointer;
+      transition: all 0.3s;
+    }
+    .btn-secondary:hover { border-color: var(--aqua); color: var(--aqua); }
+
+    .hero-stats {
+      margin-top: 56px; display: flex; gap: 40px;
+      animation: fadeUp 0.7s ease 0.4s both;
+    }
+    .stat-val {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem; font-weight: 900; color: var(--aqua);
+    }
+    .stat-label { font-size: 0.8rem; color: var(--text-muted); margin-top: 4px; }
+
+    /* Hero water bottle illustration */
+    .hero-visual {
+      position: absolute; right: 5%; top: 50%;
+      transform: translateY(-50%);
+      animation: floatBottle 4s ease-in-out infinite, fadeUp 0.8s ease 0.2s both;
+    }
+    .bottle-svg { width: 320px; height: auto; filter: drop-shadow(0 40px 60px rgba(0,196,232,0.3)); }
+
+    @keyframes floatBottle {
+      0%,100%{transform:translateY(-50%) rotate(-2deg)} 50%{transform:translateY(calc(-50% - 18px)) rotate(2deg)}
+    }
+    @keyframes fadeUp {
+      from{opacity:0;transform:translateY(24px)} to{opacity:1;transform:translateY(0)}
+    }
+
+    /* ── SECTION COMMON ── */
+    section { position: relative; z-index: 1; padding: 100px 60px; }
+    .section-label {
+      font-size: 0.75rem; letter-spacing: 3px; text-transform: uppercase;
+      color: var(--aqua); margin-bottom: 14px;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 700; line-height: 1.2;
+    }
+    .divider {
+      width: 60px; height: 3px; background: var(--aqua);
+      border-radius: 2px; margin: 20px 0 40px;
+    }
+
+    /* ── PRODUCTS ── */
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 28px; margin-top: 48px;
+    }
+    .product-card {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(0,196,232,0.12);
+      border-radius: 24px; padding: 36px 28px;
+      transition: all 0.4s;
+      cursor: pointer;
+      position: relative; overflow: hidden;
+    }
+    .product-card::before {
+      content: ''; position: absolute;
+      inset: 0; border-radius: 24px;
+      background: radial-gradient(circle at 50% 0%, rgba(0,196,232,0.08), transparent 70%);
+      opacity: 0; transition: opacity 0.4s;
+    }
+    .product-card:hover { transform: translateY(-8px); border-color: rgba(0,196,232,0.4); }
+    .product-card:hover::before { opacity: 1; }
+    .product-icon { font-size: 2.8rem; margin-bottom: 20px; }
+    .product-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem; font-weight: 700; margin-bottom: 8px;
+    }
+    .product-desc { font-size: 0.88rem; color: var(--text-muted); line-height: 1.7; margin-bottom: 24px; }
+    .product-price {
+      display: flex; align-items: baseline; gap: 6px;
+    }
+    .price-amount {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem; font-weight: 900; color: var(--aqua);
+    }
+    .price-unit { font-size: 0.8rem; color: var(--text-muted); }
+    .product-btn {
+      margin-top: 20px; width: 100%;
+      background: rgba(0,196,232,0.1); color: var(--aqua);
+      border: 1px solid rgba(0,196,232,0.3);
+      padding: 12px; border-radius: 50px;
+      font-weight: 600; cursor: pointer; transition: all 0.3s;
+    }
+    .product-btn:hover { background: var(--aqua); color: var(--blue-deep); }
+    .popular-badge {
+      position: absolute; top: 20px; right: 20px;
+      background: var(--aqua); color: var(--blue-deep);
+      font-size: 0.7rem; font-weight: 700;
+      padding: 4px 12px; border-radius: 50px;
+      text-transform: uppercase; letter-spacing: 1px;
+    }
+
+    /* ── WHY US ── */
+    .why-us { background: rgba(0,196,232,0.03); }
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 24px; margin-top: 48px;
+    }
+    .feature-item {
+      padding: 28px;
+      border-left: 2px solid rgba(0,196,232,0.2);
+      transition: border-color 0.3s;
+    }
+    .feature-item:hover { border-color: var(--aqua); }
+    .feature-icon { font-size: 2rem; margin-bottom: 16px; }
+    .feature-title { font-weight: 700; font-size: 1rem; margin-bottom: 8px; }
+    .feature-text { font-size: 0.85rem; color: var(--text-muted); line-height: 1.7; }
+
+    /* ── ORDER FORM ── */
+    .order-section { background: linear-gradient(135deg, rgba(0,196,232,0.06), rgba(10,22,40,0)); }
+    .order-wrapper {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 80px;
+      align-items: start;
+    }
+    .form-group { margin-bottom: 20px; }
+    .form-group label {
+      display: block; font-size: 0.8rem; color: var(--text-muted);
+      margin-bottom: 8px; letter-spacing: 0.5px;
+    }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(0,196,232,0.2);
+      border-radius: 12px; padding: 14px 18px;
+      color: var(--white); font-family: 'DM Sans', sans-serif;
+      font-size: 0.95rem; transition: border-color 0.3s;
+      outline: none;
+    }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus { border-color: var(--aqua); }
+    .form-group textarea { resize: vertical; min-height: 100px; }
+    .form-group select option { background: var(--blue-mid); }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .submit-btn {
+      width: 100%; padding: 18px;
+      background: var(--aqua); color: var(--blue-deep);
+      border: none; border-radius: 50px;
+      font-weight: 700; font-size: 1rem; cursor: pointer;
+      transition: all 0.3s; margin-top: 8px;
+    }
+    .submit-btn:hover { transform: translateY(-2px); box-shadow: 0 12px 32px rgba(0,196,232,0.4); }
+
+    .order-info h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem; margin-bottom: 20px;
+    }
+    .info-list { list-style: none; }
+    .info-list li {
+      display: flex; align-items: flex-start; gap: 14px;
+      padding: 16px 0; border-bottom: 1px solid rgba(255,255,255,0.06);
+      font-size: 0.9rem; color: var(--text-muted); line-height: 1.6;
+    }
+    .info-list li:last-child { border: none; }
+    .info-icon { font-size: 1.4rem; flex-shrink: 0; margin-top: 2px; }
+
+    /* ── TESTIMONIALS ── */
+    .testimonials-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px; margin-top: 48px;
+    }
+    .testimonial-card {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(0,196,232,0.1);
+      border-radius: 20px; padding: 30px;
+    }
+    .stars { color: var(--aqua); font-size: 0.9rem; margin-bottom: 16px; letter-spacing: 2px; }
+    .testimonial-text { font-size: 0.9rem; color: var(--text-muted); line-height: 1.75; font-style: italic; margin-bottom: 20px; }
+    .testimonial-author { display: flex; align-items: center; gap: 12px; }
+    .author-avatar {
+      width: 44px; height: 44px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--aqua), var(--blue-light));
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 700; font-size: 1rem; color: var(--blue-deep);
+    }
+    .author-name { font-weight: 600; font-size: 0.9rem; }
+    .author-role { font-size: 0.75rem; color: var(--text-muted); margin-top: 2px; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: rgba(0,0,0,0.3);
+      border-top: 1px solid rgba(0,196,232,0.1);
+      padding: 60px; position: relative; z-index: 1;
+    }
+    .footer-grid {
+      display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px;
+      margin-bottom: 48px;
+    }
+    .footer-brand .logo { font-size: 1.8rem; margin-bottom: 16px; display: block; }
+    .footer-brand p { font-size: 0.85rem; color: var(--text-muted); line-height: 1.7; max-width: 280px; }
+    .footer-col h4 { font-weight: 700; margin-bottom: 20px; font-size: 0.9rem; }
+    .footer-col ul { list-style: none; }
+    .footer-col li { margin-bottom: 12px; }
+    .footer-col a { color: var(--text-muted); text-decoration: none; font-size: 0.85rem; transition: color 0.3s; }
+    .footer-col a:hover { color: var(--aqua); }
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.06);
+      padding-top: 28px; display: flex; justify-content: space-between;
+      align-items: center; flex-wrap: gap;
+    }
+    .footer-bottom p { font-size: 0.8rem; color: var(--text-muted); }
+
+    /* ── NOTIFICATION ── */
+    #notification {
+      position: fixed; bottom: 30px; right: 30px; z-index: 999;
+      background: var(--aqua); color: var(--blue-deep);
+      padding: 16px 28px; border-radius: 16px;
+      font-weight: 700; font-size: 0.9rem;
+      transform: translateY(100px); opacity: 0;
+      transition: all 0.4s; box-shadow: 0 12px 32px rgba(0,196,232,0.5);
+    }
+    #notification.show { transform: translateY(0); opacity: 1; }
+
+    /* responsive */
+    @media(max-width:900px){
+      nav { padding: 16px 24px; }
+      .nav-links { display: none; }
+      .hero { padding: 100px 24px 60px; }
+      .hero-visual { display: none; }
+      section { padding: 70px 24px; }
+      .order-wrapper { grid-template-columns: 1fr; gap: 48px; }
+      footer { padding: 40px 24px; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Background blobs -->
+<div class="bg-blobs">
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+  <div class="blob blob-3"></div>
+</div>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">Aqua<span>Pur</span></div>
+  <ul class="nav-links">
+    <li><a href="#mahsulotlar">Mahsulotlar</a></li>
+    <li><a href="#nima-uchun">Afzalliklar</a></li>
+    <li><a href="#buyurtma">Buyurtma</a></li>
+    <li><a href="#fikrlar">Mijozlar</a></li>
+  </ul>
+  <button class="nav-cta" onclick="scrollTo('#buyurtma')">Buyurtma berish</button>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="badge">
+      <span class="badge-dot"></span>
+      Toshkentda №1 suv yetkazib berish
+    </div>
+    <h1>
+      Eng Toza
+      <span class="accent">Suv — Uyingizga</span>
+    </h1>
+    <p class="hero-desc">
+      Tog' buloqlaridan tozalangan, minerallashtirilgan ichimlik suvi. 
+      Har kuni yangi — 2 soat ichida yetkazib beramiz.
+    </p>
+    <div class="hero-actions">
+      <button class="btn-primary" onclick="document.getElementById('buyurtma').scrollIntoView({behavior:'smooth'})">
+        Hozir buyurtma bering
+      </button>
+      <button class="btn-secondary" onclick="document.getElementById('mahsulotlar').scrollIntoView({behavior:'smooth'})">
+        Narxlarni ko'rish
+      </button>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="stat-val">5000+</div>
+        <div class="stat-label">Doimiy mijoz</div>
+      </div>
+      <div>
+        <div class="stat-val">2 soat</div>
+        <div class="stat-label">Yetkazib berish</div>
+      </div>
+      <div>
+        <div class="stat-val">99.9%</div>
+        <div class="stat-label">Toza suv</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottle SVG illustration -->
+  <div class="hero-visual">
+    <svg class="bottle-svg" viewBox="0 0 200 480" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- Cap -->
+      <rect x="72" y="20" width="56" height="30" rx="8" fill="#00c4e8"/>
+      <!-- Neck -->
+      <rect x="80" y="50" width="40" height="40" rx="4" fill="rgba(0,196,232,0.4)"/>
+      <!-- Body -->
+      <path d="M60 90 Q40 110 40 150 L40 380 Q40 420 60 430 L140 430 Q160 420 160 380 L160 150 Q160 110 140 90 Z"
+            fill="rgba(13,43,85,0.8)" stroke="rgba(0,196,232,0.5)" stroke-width="2"/>
+      <!-- Water fill -->
+      <path d="M42 200 Q42 200 42 380 Q42 418 60 428 L140 428 Q158 418 158 380 L158 200 
+               Q140 195 100 198 Q60 201 42 200Z"
+            fill="rgba(0,196,232,0.25)"/>
+      <!-- Wave -->
+      <path d="M42 200 Q70 190 100 200 Q130 210 158 200" stroke="rgba(0,196,232,0.6)" stroke-width="2" fill="none"/>
+      <!-- Label -->
+      <rect x="55" y="250" width="90" height="120" rx="10" fill="rgba(0,196,232,0.08)" stroke="rgba(0,196,232,0.2)" stroke-width="1"/>
+      <text x="100" y="285" font-family="Georgia,serif" font-size="14" font-weight="bold" fill="#00c4e8" text-anchor="middle">AquaPur</text>
+      <text x="100" y="305" font-family="Arial" font-size="8" fill="rgba(0,196,232,0.6)" text-anchor="middle">MINERAL WATER</text>
+      <text x="100" y="340" font-family="Arial" font-size="10" fill="rgba(0,196,232,0.5)" text-anchor="middle">19 litr</text>
+      <!-- Bubbles -->
+      <circle cx="80" cy="240" r="4" fill="rgba(0,196,232,0.3)" />
+      <circle cx="120" cy="220" r="3" fill="rgba(0,196,232,0.3)" />
+      <circle cx="100" cy="230" r="2" fill="rgba(0,196,232,0.3)" />
+      <circle cx="70" cy="215" r="2.5" fill="rgba(0,196,232,0.3)" />
+      <!-- Shine -->
+      <path d="M65 110 Q65 350 70 400" stroke="rgba(255,255,255,0.12)" stroke-width="6" stroke-linecap="round"/>
+    </svg>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section id="mahsulotlar">
+  <div class="section-label">Mahsulotlarimiz</div>
+  <h2 class="section-title">Sizga mos suv tanlang</h2>
+  <div class="divider"></div>
+  <div class="products-grid">
+    <div class="product-card">
+      <div class="product-icon">💧</div>
+      <div class="product-name">Hajmiy suv — 5L</div>
+      <div class="product-desc">Sayohat va ofis uchun qulay. Yengil, oson ko'tariladi. Toza tog' suvi.</div>
+      <div class="product-price">
+        <span class="price-amount">8 000</span>
+        <span class="price-unit">so'm / dona</span>
+      </div>
+      <button class="product-btn" onclick="addToOrder('5 litrli suv')">Savatga qo\'shish</button>
+    </div>
+    <div class="product-card">
+      <div class="popular-badge">Mashhur</div>
+      <div class="product-icon">🏺</div>
+      <div class="product-name">Gallon — 19L</div>
+      <div class="product-desc">Uy va ofis uchun eng qulay variant. Dispenser bilan ishlaydi. Eng ko'p sotiladigan.</div>
+      <div class="product-price">
+        <span class="price-amount">18 000</span>
+        <span class="price-unit">so'm / gallon</span>
+      </div>
+      <button class="product-btn" onclick="addToOrder('19 litrli gallon')">Savatga qo\'shish</button>
+    </div>
+    <div class="product-card">
+      <div class="product-icon">🏭</div>
+      <div class="product-name">Katta ballon — 20L</div>
+      <div class="product-desc">Ishlab chiqarish va ulgurji xarid uchun. Ballon bepul beriladi. Oylik obuna mavjud.</div>
+      <div class="product-price">
+        <span class="price-amount">20 000</span>
+        <span class="price-unit">so'm / ballon</span>
+      </div>
+      <button class="product-btn" onclick="addToOrder('20 litrli ballon')">Savatga qo\'shish</button>
+    </div>
+    <div class="product-card">
+      <div class="product-icon">⚡</div>
+      <div class="product-name">Dispenser ijarasi</div>
+      <div class="product-desc">Sovuq va issiq suv dispenseri — oy sayin ijaraga. O'rnatish va texnik xizmat bepul.</div>
+      <div class="product-price">
+        <span class="price-amount">80 000</span>
+        <span class="price-unit">so'm / oy</span>
+      </div>
+      <button class="product-btn" onclick="addToOrder('Dispenser ijarasi')">Savatga qo\'shish</button>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section id="nima-uchun" class="why-us">
+  <div class="section-label">Nima uchun biz?</div>
+  <h2 class="section-title">AquaPur afzalliklari</h2>
+  <div class="divider"></div>
+  <div class="features-grid">
+    <div class="feature-item">
+      <div class="feature-icon">🏔️</div>
+      <div class="feature-title">Tog' bulog'i suvi</div>
+      <div class="feature-text">Chimyon va Brichmulla tog' buloqlaridan to'plangan toza mineral suv. Tabiiy minerallar saqlangan.</div>
+    </div>
+    <div class="feature-item">
+      <div class="feature-icon">🔬</div>
+      <div class="feature-title">7 bosqichli tozalash</div>
+      <div class="feature-text">Zamonaviy filtrlash texnologiyasi. Har partiya laboratoriyada tekshiriladi. ISO sertifikati mavjud.</div>
+    </div>
+    <div class="feature-item">
+      <div class="feature-icon">🚀</div>
+      <div class="feature-title">2 soatda yetkazish</div>
+      <div class="feature-text">Toshkent bo'ylab 2 soat ichida yetkazib beramiz. Soat 7:00–22:00 gacha, haftada 7 kun ishlаymiz.</div>
+    </div>
+    <div class="feature-item">
+      <div class="feature-icon">♻️</div>
+      <div class="feature-title">Ekologik idishlar</div>
+      <div class="feature-text">Qayta ishlatiladigan BPA-free plastik. Eski ballonlarni bepul olib ketamiz va qayta ishlaymiz.</div>
+    </div>
+    <div class="feature-item">
+      <div class="feature-icon">💳</div>
+      <div class="feature-title">Qulay to'lov</div>
+      <div class="feature-text">Naqd, karta, Click, Payme va Uzum orqali to'lash mumkin. Oylik obuna — 10% chegirma.</div>
+    </div>
+    <div class="feature-item">
+      <div class="feature-icon">📞</div>
+      <div class="feature-title">24/7 qo'llab-quvvatlash</div>
+      <div class="feature-text">Har qanday savolingiz uchun doim aloqadamiz. Telegramda ham yozishingiz mumkin.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ORDER FORM -->
+<section id="buyurtma" class="order-section">
+  <div class="order-wrapper">
+    <div>
+      <div class="section-label">Buyurtma</div>
+      <h2 class="section-title">Hoziroq buyurtma bering</h2>
+      <div class="divider"></div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>Ismingiz</label>
+          <input type="text" id="name" placeholder="Sardor Yusupov" />
+        </div>
+        <div class="form-group">
+          <label>Telefon raqami</label>
+          <input type="tel" id="phone" placeholder="+998 90 123 45 67" />
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Manzil</label>
+        <input type="text" id="address" placeholder="Toshkent, Chilonzor tumani, 8-kvartal" />
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Mahsulot</label>
+          <select id="product">
+            <option>19 litrli gallon — 18 000 so'm</option>
+            <option>5 litrli suv — 8 000 so'm</option>
+            <option>20 litrli ballon — 20 000 so'm</option>
+            <option>Dispenser ijarasi — 80 000 so'm/oy</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Miqdor</label>
+          <input type="number" id="qty" placeholder="1" min="1" value="1" />
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Qo'shimcha izoh</label>
+        <textarea id="note" placeholder="Qavat, kvartira raqami yoki boshqa ma'lumot..."></textarea>
+      </div>
+      <button class="submit-btn" onclick="submitOrder()">✓ Buyurtmani tasdiqlash</button>
+    </div>
+    <div class="order-info">
+      <h3>Buyurtma berish qanday ishlaydi?</h3>
+      <ul class="info-list">
+        <li>
+          <span class="info-icon">1️⃣</span>
+          <span><strong>Formani to'ldiring</strong> — ismingiz, telefon va manzilingizni kiriting. 2 daqiqa vaqt oladi.</span>
+        </li>
+        <li>
+          <span class="info-icon">2️⃣</span>
+          <span><strong>Operator qo'ng'iroq qiladi</strong> — 15 daqiqa ichida operator siz bilan bog'lanib, buyurtmani tasdiqlaydi.</span>
+        </li>
+        <li>
+          <span class="info-icon">3️⃣</span>
+          <span><strong>Yetkazib beramiz</strong> — kuryer 2 soat ichida eshigingizgacha olib keladi.</span>
+        </li>
+        <li>
+          <span class="info-icon">💰</span>
+          <span><strong>To'lov yetkazib berishda</strong> — naqd, karta, Click yoki Payme orqali to'lasangiz bo'ladi.</span>
+        </li>
+        <li>
+          <span class="info-icon">📦</span>
+          <span><strong>Minimal buyurtma yo'q</strong> — 1 ta ballondan buyurtma qabul qilamiz. Birinchi buyurtmada eski balloningizni bepul almashtiramiz.</span>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="fikrlar">
+  <div class="section-label">Mijozlar fikri</div>
+  <h2 class="section-title">Ular nima deydi?</h2>
+  <div class="divider"></div>
+  <div class="testimonials-grid">
+    <div class="testimonial-card">
+      <div class="stars">★★★★★</div>
+      <p class="testimonial-text">"Bir yildan beri foydalanaman. Suvning ta'mi boshqacha — chindan ham toza his etiladi. Yetkazib berish har doim o'z vaqtida."</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">N</div>
+        <div>
+          <div class="author-name">Nilufar Rashidova</div>
+          <div class="author-role">Uy bekasi, Yunusobod</div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card">
+      <div class="stars">★★★★★</div>
+      <p class="testimonial-text">"Ofisimizga har hafta 10 ta gallon buyurtma qilamiz. Operator tezda javob beradi, narx ham boshqalarga qaraganda arzonroq."</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">B</div>
+        <div>
+          <div class="author-name">Bobur Xolmatov</div>
+          <div class="author-role">IT kompaniya direktori</div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card">
+      <div class="stars">★★★★☆</div>
+      <p class="testimonial-text">"Dispenser ijara xizmatidan mamnunmiz. O'rnatish va texnik xizmat bepul — bu juda qulay. Bolalarim faqat shu suvni ichadi."</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">S</div>
+        <div>
+          <div class="author-name">Sarvar Mirzaev</div>
+          <div class="author-role">Shifokor, Mirzo Ulug'bek</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <span class="logo">Aqua<span>Pur</span></span>
+      <p>Toshkentda eng toza ichimlik suvini uyingizga yetkazib beramiz. Sog'lom hayot — toza suvdan boshlanadi.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Mahsulotlar</h4>
+      <ul>
+        <li><a href="#">5 litrli suv</a></li>
+        <li><a href="#">19 litrli gallon</a></li>
+        <li><a href="#">20 litrli ballon</a></li>
+        <li><a href="#">Dispenser ijarasi</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Kompaniya</h4>
+      <ul>
+        <li><a href="#">Biz haqimizda</a></li>
+        <li><a href="#">Sertifikatlar</a></li>
+        <li><a href="#">Karyera</a></li>
+        <li><a href="#">Blog</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Aloqa</h4>
+      <ul>
+        <li><a href="tel:+998901234567">+998 90 123 45 67</a></li>
+        <li><a href="#">Telegram: @aquapur_uz</a></li>
+        <li><a href="#">info@aquapur.uz</a></li>
+        <li><a href="#">Toshkent, Chilonzor</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 AquaPur. Barcha huquqlar himoyalangan.</p>
+    <p>🇺🇿 Toshkent, O'zbekiston</p>
+  </div>
+</footer>
+
+<!-- Notification -->
+<div id="notification">✓ Savatga qo'shildi!</div>
+
+<script>
+  function addToOrder(product) {
+    const sel = document.getElementById('product');
+    for (let i = 0; i < sel.options.length; i++) {
+      if (sel.options[i].text.includes(product.replace('litrli ', '').split(' ')[0])) {
+        sel.selectedIndex = i; break;
+      }
+    }
+    document.getElementById('buyurtma').scrollIntoView({behavior:'smooth'});
+    showNotification('✓ ' + product + ' tanlandi!');
+  }
+
+  function submitOrder() {
+    const name = document.getElementById('name').value.trim();
+    const phone = document.getElementById('phone').value.trim();
+    const address = document.getElementById('address').value.trim();
+    if (!name || !phone || !address) {
+      showNotification('⚠️ Ism, telefon va manzilni kiriting!');
+      return;
+    }
+    showNotification('🎉 Buyurtmangiz qabul qilindi! Tez orada qo\'ng\'iroq qilamiz.');
+    document.getElementById('name').value = '';
+    document.getElementById('phone').value = '';
+    document.getElementById('address').value = '';
+    document.getElementById('qty').value = '1';
+    document.getElementById('note').value = '';
+  }
+
+  function showNotification(msg) {
+    const el = document.getElementById('notification');
+    el.textContent = msg;
+    el.classList.add('show');
+    setTimeout(() => el.classList.remove('show'), 3500);
+  }
+
+  function scrollTo(sel) {
+    document.querySelector(sel)?.scrollIntoView({behavior:'smooth'});
+  }
+
+  // Intersection observer for fade-in
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.opacity = '1';
+        e.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, {threshold: 0.1});
+
+  document.querySelectorAll('.product-card, .feature-item, .testimonial-card').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(30px)';
+    el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>
